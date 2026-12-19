@@ -12,32 +12,51 @@
 </head>
 <body>
 <!-- Page loading screen: hidden unless JavaScript activates it. -->
-<div id="portfolio-loader" class="portfolio-loader" role="status" aria-live="polite" hidden>
+<div id="portfolio-loader" class="portfolio-loader" hidden>
     <div class="portfolio-loader-content">
         <div class="portfolio-loader-ring" aria-hidden="true"></div>
         <p class="portfolio-loader-name">Hasarinda <span>Wasalamudali</span></p>
-        <p class="portfolio-loader-status">Loading portfolio…</p>
+        <div class="portfolio-loader-meter">
+            <div class="portfolio-loader-meter-label">
+                <span class="portfolio-loader-status" role="status">Loading portfolio…</span>
+                <span class="portfolio-loader-count" id="portfolio-loader-count" aria-hidden="true">1%</span>
+            </div>
+            <div class="portfolio-loader-track" id="portfolio-loader-progress" role="progressbar" aria-label="Estimated page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1">
+                <div class="portfolio-loader-fill" id="portfolio-loader-fill"></div>
+            </div>
+        </div>
     </div>
 </div>
 <script>
 (() => {
     const loader = document.getElementById("portfolio-loader");
+    const count = document.getElementById("portfolio-loader-count");
+    const progressBar = document.getElementById("portfolio-loader-progress");
+    const fill = document.getElementById("portfolio-loader-fill");
     const root = document.documentElement;
-    if (!loader) return;
+    if (!loader || !count || !progressBar || !fill) return;
 
-    // Match the saved theme before the main script runs.
     try {
         root.setAttribute("data-theme", localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark");
     } catch (_) {}
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const started = performance.now();
+    let value = 1;
+    let loaded = false;
     let dismissed = false;
-    let fallback;
+    let tickTimer, completionTimer, fallback;
+
+    function render(value) {
+        count.textContent = value + "%";
+        progressBar.setAttribute("aria-valuenow", String(value));
+        fill.style.transform = "scaleX(" + value / 100 + ")";
+    }
 
     function dismiss() {
         if (dismissed) return;
         dismissed = true;
+        clearTimeout(tickTimer);
+        clearTimeout(completionTimer);
         clearTimeout(fallback);
         root.classList.remove("portfolio-loading");
         loader.setAttribute("aria-hidden", "true");
@@ -49,20 +68,39 @@
         setTimeout(() => { loader.hidden = true; }, 280);
     }
 
-    function ready() {
+    function tick() {
+        tickTimer = undefined;
         if (dismissed) return;
-        // A short minimum avoids an abrupt flash on very fast connections.
-        const delay = reduceMotion.matches ? 0 : Math.max(0, 420 - (performance.now() - started));
-        setTimeout(dismiss, delay);
+        if (reduceMotion.matches) {
+            if (loaded) { render(100); dismiss(); }
+            return;
+        }
+        // Estimated visual progress; only complete after the real load event.
+        const limit = loaded ? 100 : 90;
+        if (value < limit) render(++value);
+        if (value === 100) {
+            completionTimer = setTimeout(dismiss, 160);
+        } else {
+            tickTimer = setTimeout(tick, 16);
+        }
     }
 
-    // Never keep the page covered when a resource is slow or unavailable.
-    fallback = setTimeout(dismiss, 2800);
+    function ready() {
+        if (dismissed || loaded) return;
+        loaded = true;
+        if (reduceMotion.matches) { render(100); dismiss(); }
+        else if (tickTimer === undefined) tickTimer = setTimeout(tick, 16);
+    }
+
+    // Do not trap visitors if a resource is slow or unavailable.
+    fallback = setTimeout(() => { if (loaded) render(100); dismiss(); }, 4000);
     window.addEventListener("load", ready, { once: true });
     window.addEventListener("pageshow", event => { if (event.persisted) dismiss(); });
     loader.hidden = false;
     root.classList.add("portfolio-loading");
+    render(1);
     if (document.readyState === "complete") ready();
+    if (!dismissed && !reduceMotion.matches && tickTimer === undefined) tickTimer = setTimeout(tick, 16);
 })();
 </script>
 
