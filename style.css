@@ -1160,7 +1160,8 @@ body:has(#project-modal[open]) {
     .education-panel.visible .education-entry:nth-child(1) { --education-step: .14s; }
     .education-panel.visible .education-entry:nth-child(2) { --education-step: .38s; }
     .education-panel.visible .education-entry:nth-child(3) { --education-step: .62s; }
-    .education-panel.visible .education-entry:nth-child(n+4) { --education-step: .86s; }
+    .education-panel.visible .education-entry:nth-child(4) { --education-step: .86s; }
+    .education-panel.visible .education-entry:nth-child(n+5) { --education-step: 1.10s; }
     .education-panel.visible #education-heading::after {
         transform-origin: left;
         animation: portfolio-line .65s var(--motion-ease) both;
@@ -1179,4 +1180,68 @@ body:has(#project-modal[open]) {
 @keyframes education-entry-in {
     from { opacity: 0; transform: translateX(12px); }
     to { opacity: 1; transform: translateX(0); }
+}
+
+/* 08. Page loading screen — V4.4 */
+.portfolio-loader[hidden] { display: none !important; }
+.portfolio-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(ellipse at 50% 40%, var(--surface) 0%, var(--bg) 68%);
+    color: var(--text);
+    text-align: center;
+    opacity: 1;
+    transition: opacity 260ms ease;
+}
+.portfolio-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+}
+.portfolio-loader-ring {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-right-color: var(--primary);
+    box-shadow: 0 0 24px rgba(56, 189, 248, .15);
+    animation: portfolio-loader-spin 900ms linear infinite;
+}
+.portfolio-loader-name {
+    margin: 5px 0 0;
+    font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.045em;
+}
+.portfolio-loader-name span { color: var(--primary); }
+.portfolio-loader-status {
+    color: var(--muted);
+    font-size: .875rem;
+    letter-spacing: .06em;
+}
+.portfolio-loader-exit {
+    opacity: 0;
+    pointer-events: none;
+}
+html.portfolio-loading body > :not(.portfolio-loader) {
+    visibility: hidden;
+}
+html.portfolio-loading .hero-text > *,
+html.portfolio-loading .hero-image {
+    animation-play-state: paused;
+}
+@keyframes portfolio-loader-spin {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-loader { transition: none; }
+    .portfolio-loader-ring { animation: none; }
 }
