@@ -1,46 +1,157 @@
+
 # Personal Developer Portfolio
 
-A mobile-first portfolio for W.M. Hasarinda Wasalamudali, Software Engineering Undergraduate.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-## Features
-- Semantic HTML5, responsive CSS Grid and Flexbox
-- Dark/light theme with saved preference
-- Mobile navigation, project dialogs and reduced-motion support
-- Skills, projects and contact links
+A modern, responsive personal developer portfolio showcasing my technical skills, academic background, software engineering projects and professional interests.
 
-## Run locally
-Open the folder in VS Code and launch index.html with Live Server. No build or package installation is required. Google Fonts is optional; Arial is the fallback.
+## 🌐 Live Website
 
-## Personal assets
-Add your real photo as `assets/images/profile.jpg`, SmartCare screenshot as `assets/images/smartcare.jpg`, portfolio screenshot as `assets/images/portfolio-preview.webp`. The page uses labeled placeholders until images are available. The CV is deferred; the hero uses a Contact Me link. Review personal details before publishing.
+**[Visit My Portfolio](https://hasarinda98.github.io/)**
 
-## Deployment
-Create a public GitHub repository, upload the project contents to its root, then select Settings > Pages > Deploy from a branch > main / (root). Add the resulting live URL here after deployment.
+## 👨‍💻 About Me
 
-## References
-- https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started
-- https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
-- https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+I am W.M. Hasarinda Wasalamudali, a Software Engineering undergraduate pursuing a BSc (Hons) in Software Engineering at BCI Campus, Sri Lanka.
 
-SmartCare includes four supplied academic prototype screenshots, accessible through its project details gallery.
+My interests include software development, web and mobile application development, database technologies, UI/UX design and software quality assurance. I am passionate about continuous learning, problem-solving and developing practical, user-friendly digital solutions.
 
-GreenGuard: https://github.com/Hasarinda98/GreenGuard — Flutter, Dart, Firebase and Material Design 3. Includes seven supplied application screenshots in a responsive project gallery.
+## ✨ Key Features
 
-Celestial Body Finder: https://github.com/kawdoco/Celestial-Body-Finder — team astronomy desktop project using Python, Tkinter, Matplotlib, NumPy, Pillow and VLC. Includes five supplied application screenshots in a responsive gallery. Features based on repository README.
+- Modern and professional user interface
+- Responsive, mobile-first design
+- Dark and light theme switching
+- Smooth scrolling and section animations
+- Interactive education timeline
+- Categorized technical skills
+- Interactive project galleries
+- Mobile-friendly navigation
+- Local storage for theme preferences
+- Reduced-motion accessibility support
+- Social media and contact integration
 
-AeroSim / FlightSimulation: https://github.com/kawdoco/FlightSimulation — flight operations and 3D simulation workspace. Includes seven supplied screenshots. Technology tags reflect visible interfaces; implementation stack and live hardware connection are not independently verified.
+## 🚀 Featured Projects
 
+| Project | Description | Technologies |
+|---|---|---|
+| AeroSim | Flight simulation and aircraft operations workspace | 3D Simulation, IoT, ESP32 |
+| SmartCare | Hospital service portal and high-fidelity HCI prototype | Figma, HCI, UI/UX |
+| GreenGuard | Smart plant monitoring mobile application | Flutter, Dart, Firebase |
+| Celestial Body Finder | Interactive astronomy desktop application | Python, Tkinter, Matplotlib, NumPy |
+| Developer Portfolio | Responsive personal portfolio website | HTML5, CSS3, JavaScript |
 
-## Technical skills
-- **Frontend Development:** HTML5, CSS3, JavaScript, React, Bootstrap
-- **Programming Languages:** Python, Java, C, C++, PHP, Dart
-- **Database & Backend:** MySQL, Firebase, Supabase, Firebase Authentication, Firebase Realtime Database
-- **Mobile App Development:** Flutter, Material Design 3
-- **Desktop App Development:** Tkinter, Matplotlib, NumPy, Pillow, VLC
-- **IoT & Simulation — Project Exposure:** ESP32, IoT Monitoring, Telemetry, 3D Simulation
-- **UI/UX & Quality Assurance:** Figma, Software Testing, UI/UX Design, Prototyping, HCI
-- **Development Tools:** Git, GitHub, VS Code
+### Project Repositories
 
-Project-related technologies reflect project exposure, not verified individual proficiency. Supabase is user-specified.
+- [AeroSim – Flight Simulation](https://github.com/kawdoco/FlightSimulation)
+- [GreenGuard – Smart Plant Monitoring](https://github.com/Hasarinda98/GreenGuard)
+- [Celestial Body Finder](https://github.com/kawdoco/Celestial-Body-Finder)
+- [Personal Developer Portfolio](https://github.com/Hasarinda98/Hasarinda98.github.io)
 
+## 🛠️ Technical Skills
 
+### Frontend Development
+
+HTML5 · CSS3 · JavaScript · React · Bootstrap
+
+### Programming Languages
+
+Python · Java · C · C++ · PHP · Dart
+
+### Database & Backend
+
+MySQL · Firebase · Supabase · Firebase Authentication · Firebase Realtime Database
+
+### Mobile Application Development
+
+Flutter · Material Design 3
+
+### Desktop Application Development
+
+Tkinter · Matplotlib · NumPy · Pillow · VLC
+
+### IoT & Simulation — Project Exposure
+
+ESP32 · IoT Monitoring · Telemetry · 3D Simulation
+
+### UI/UX & Software Quality Assurance
+
+Figma · UI/UX Design · HCI · Prototyping · Software Testing
+
+### Development Tools
+
+Git · GitHub · Visual Studio Code
+
+## 🎓 Education
+
+| Qualification | Institution | Year |
+|---|---|---|
+| BSc (Hons) in Software Engineering | BCI Campus | Present |
+| G.C.E. Advanced Level – Physical Science | Central College, Kuliyapitiya | 2020 |
+| G.C.E. Ordinary Level | Central College, Kuliyapitiya | 2014 |
+
+## 🤝 Campus Life
+
+**Member – BCI Leo Club**
+
+Community service, event participation and teamwork.
+
+## 📁 Project Structure
+
+```text
+Hasarinda98.github.io/
+├── assets/
+│   └── images/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+## 💻 Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Hasarinda98/Hasarinda98.github.io.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Hasarinda98.github.io
+```
+
+Open the project in Visual Studio Code and launch `index.html` using the Live Server extension, or open it directly in a web browser.
+
+No additional dependencies or build tools are required.
+
+## 🌍 Deployment
+
+This portfolio is hosted using GitHub Pages.
+
+- Hosting platform: GitHub Pages
+- Deployment branch: main
+- Publishing directory: Root
+- HTTPS enabled
+
+## 📚 References
+
+- [MDN Web Development Guide](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started)
+- [MDN CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout)
+- [MDN Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+
+## 📬 Connect With Me
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hasarinda98)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hasarinda-wasalamudali-030a6a428)
+
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hasarindawasalamudali@gmail.com)
+
+---
+
+Developed by **W.M. Hasarinda Wasalamudali**
+
+© 2026 Hasarinda Wasalamudali. All rights reserved.
