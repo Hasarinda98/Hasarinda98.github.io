@@ -43,23 +43,4 @@ AeroSim / FlightSimulation: https://github.com/kawdoco/FlightSimulation — flig
 
 Project-related technologies reflect project exposure, not verified individual proficiency. Supabase is user-specified.
 
-### V3.6
-Expanded personal introduction, staggered entrance and scroll reveals, navigation underline, subtle ambient motion and reading progress. Respects reduced-motion preferences.
 
-### V3.8
-The navigation brand displays Hasarinda Wasalamudali. SmartCare and the portfolio have real cover screenshots. The portfolio cover uses the supplied earlier home-page screenshot; replace it with a fresh screenshot when available.
-
-### V3.9
-Adds a responsive Education & Certifications timeline, linked from the navbar. The verified undergraduate record is included; additional certificates can be added to the timeline when their details are confirmed.
-
-### V4.0
-Education timeline includes the current BCI undergraduate degree, G.C.E. Advanced Level (Physical Science, 2020) and G.C.E. Ordinary Level (2014). The two diploma entries were excluded as requested. No exam grades, private contact details or CV PDF were published.
-
-### V4.1
-Added Leadership & Campus Life beside the education timeline on desktop and below it on mobile, featuring BCI Leo Club membership. No leadership position is claimed.
-
-### V4.2
-Refined staggered hero and scroll entrances, animated education timeline, subtle desktop pointer lighting, clipped project cover zoom, skill micro-interactions, mobile navigation entrance, and modal backdrop transition. Effects use native CSS and JavaScript, with reduced-motion support and visible fallback content.
-
-### V4.3
-Added Central College, Kuliyapitiya to the Ordinary Level education record and a dedicated education-only line-draw, node and entry animation. Other website sections and functionality remain unchanged.
